@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090c'/%3E%3Cpath d='M4 4h8v4h40V4h8v8h-4v40h4v8h-8v-4H12v4H4v-8h4V12H4z' fill='%23ff2b4a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='21' font-weight='bold' fill='%234de8ff' text-anchor='middle'%3EDV%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./links-config.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -61,7 +62,34 @@
     </button>
     <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
 
+    <!-- ==========================================================
+         PANEL PROPIO DE DAVIDVERSE (edición privada de enlaces)
+         Oculto para los visitantes; abre con «Panel de enlaces»
+         o directamente en /links/?panel=1
+         ========================================================== -->
+    <section class="edit-panel frame" id="edit-panel" hidden aria-labelledby="panel-title">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">SECCIÓN PRIVADA · DAVIDVERSE</p>
+          <h2 id="panel-title">Panel de enlaces</h2>
+        </div>
+        <button type="button" class="panel-close" id="panel-close" aria-label="Cerrar panel de enlaces">✕</button>
+      </div>
+      <p class="panel-intro">Pega tus URLs, cambia el orden y descarga <code>links-config.js</code> para subirlo a la carpeta <code>links/</code> de GitHub. Las tarjetas sin URL válida se ocultan automáticamente.</p>
+      <p class="panel-state" id="panel-state" role="status" aria-live="polite"></p>
+
+      <div class="panel-list" id="panel-list"></div>
+
+      <div class="panel-actions">
+        <button type="button" class="panel-btn" id="add-link">+ Agregar enlace</button>
+        <button type="button" class="panel-btn accent" id="download-config">Descargar links-config.js</button>
+        <button type="button" class="panel-btn quiet" id="reset-links">Restablecer</button>
+      </div>
+      <p class="panel-hint">Los cambios se guardan solo en este navegador hasta que descargas y subes <code>links-config.js</code>. Kick aparece primero en cuanto tiene su URL.</p>
+    </section>
+
     <footer class="foot"><span>DAVIDVERSE</span><span class="dot">◆</span><span>PIXEL ARCADE</span></footer>
+    <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="false" aria-controls="edit-panel">Panel de enlaces</button>
   </main>
 </body>
 </html>

@@ -1,61 +1,18 @@
 "use strict";
 
 /* ============================================================
-   CONFIGURACIÓN ÚNICA DE ENLACES DE DAVIDVERSE
-   - Reordena los bloques para cambiar el orden.
-   - Agrega Instagram, TikTok, Discord u otras redes copiando un bloque.
-   - Deja url vacío (o "[PEGAR URL OFICIAL]") para que la tarjeta
-     se oculte automáticamente hasta que tengas el enlace real.
-   - Usa únicamente enlaces de DavidVerse.
+   DAVIDVERSE · ENLACES
+   - La configuración publicada vive en ./links-config.js
+   - El «Panel de enlaces» permite editarla sin tocar código:
+     guarda en este navegador y descarga links-config.js listo
+     para subir a la carpeta links/ de GitHub Pages.
    ============================================================ */
-const LINKS = [
-  {
-    id: "kick",
-    title: "Ver directos en Kick",
-    desc: "Kick · DavidVerse",
-    url: "[PEGAR URL OFICIAL]",
-    icon: "kick",
-    primary: true
-  },
-  {
-    id: "youtube",
-    title: "Ver videos en YouTube",
-    desc: "YouTube · @David-Verse-0",
-    url: "https://www.youtube.com/@David-Verse-0",
-    icon: "youtube"
-  },
-  {
-    id: "facebook",
-    title: "Seguir en Facebook",
-    desc: "Facebook · DavidVerse",
-    url: "[PEGAR URL OFICIAL]",
-    icon: "facebook"
-  }
+const STORAGE_KEY = "davidverse.links.v1";
 
-  /* Ejemplos para añadir más adelante:
-  ,
-  {
-    id: "instagram",
-    title: "Seguir en Instagram",
-    desc: "Instagram · DavidVerse",
-    url: "https://www.instagram.com/tu_cuenta",
-    icon: "instagram"
-  },
-  {
-    id: "tiktok",
-    title: "Ver en TikTok",
-    desc: "TikTok · DavidVerse",
-    url: "https://www.tiktok.com/@tu_cuenta",
-    icon: "tiktok"
-  },
-  {
-    id: "discord",
-    title: "Entrar al Discord",
-    desc: "Comunidad · DavidVerse",
-    url: "https://discord.gg/tu_invitacion",
-    icon: "discord"
-  }
-  */
+const DEFAULT_LINKS = [
+  { id: "kick", title: "Ver directos en Kick", desc: "Kick · DavidVerse", url: "[PEGAR URL OFICIAL]", icon: "kick", primary: true },
+  { id: "youtube", title: "Ver videos en YouTube", desc: "YouTube · @David-Verse-0", url: "https://www.youtube.com/@David-Verse-0", icon: "youtube" },
+  { id: "facebook", title: "Seguir en Facebook", desc: "Facebook · DavidVerse", url: "[PEGAR URL OFICIAL]", icon: "facebook" }
 ];
 
 const ICONS = {
@@ -75,12 +32,40 @@ const readyUrl = (url) => {
   return /^https?:\/\//i.test(value) && !/\[|PEGAR|ejemplo\.com/i.test(value);
 };
 
-function render() {
+function cleanList(value) {
+  if (!Array.isArray(value) || !value.length) return null;
+  return value.filter((item) => item && typeof item === "object").map((item, i) => ({
+    id: String(item.id || "link-" + i),
+    title: String(item.title || "Enlace"),
+    desc: String(item.desc || ""),
+    url: String(item.url || ""),
+    icon: Object.prototype.hasOwnProperty.call(ICONS, item.icon) ? item.icon : "web",
+    primary: Boolean(item.primary)
+  }));
+}
+
+function publishedLinks() {
+  return cleanList(window.DAVIDVERSE_LINKS) ||
+    DEFAULT_LINKS.map((item) => ({ ...item }));
+}
+
+function localLinks() {
+  try {
+    return cleanList(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+  } catch {
+    return null;
+  }
+}
+
+let links = localLinks() || publishedLinks();
+
+/* ---------- Vista pública ---------- */
+function renderPublic() {
   const list = document.getElementById("links");
   list.replaceChildren();
   let index = 0;
 
-  for (const item of LINKS) {
+  for (const item of links) {
     if (!readyUrl(item.url)) continue; // oculta enlaces pendientes
     const link = document.createElement("a");
     link.className = "link-card" + (item.primary ? " primary" : "");
@@ -114,8 +99,216 @@ function render() {
   }
 }
 
+/* ---------- Panel privado de edición ---------- */
+const panel = document.getElementById("edit-panel");
+const panelToggle = document.getElementById("panel-toggle");
+const panelList = document.getElementById("panel-list");
+const panelState = document.getElementById("panel-state");
+
+function showPanel(open) {
+  panel.hidden = !open;
+  panelToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    panel.querySelector(".panel-close").focus();
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else {
+    panelToggle.focus();
+  }
+}
+
+function stateMessage(text) {
+  panelState.textContent = text || "";
+}
+
+function updateBadge(index) {
+  const item = panelList.querySelector(`[data-index="${index}"]`);
+  if (!item) return;
+  const badge = item.querySelector(".item-badge");
+  const active = readyUrl(links[index].url);
+  badge.textContent = active ? "ACTIVA · visible" : "PENDIENTE · oculta";
+  badge.className = "item-badge " + (active ? "on" : "off");
+}
+
+function field(labelText, input, extraClass) {
+  const wrap = document.createElement("div");
+  wrap.className = "field" + (extraClass ? " " + extraClass : "");
+  const label = document.createElement("label");
+  label.textContent = labelText;
+  const id = "f-" + Math.random().toString(36).slice(2, 9);
+  input.id = id;
+  label.htmlFor = id;
+  wrap.append(label, input);
+  return wrap;
+}
+
+function makeInput(type, value, attrs) {
+  const input = document.createElement("input");
+  input.type = type;
+  input.value = value;
+  for (const [key, val] of Object.entries(attrs || {})) input.setAttribute(key, val);
+  return input;
+}
+
+function renderPanel() {
+  panelList.replaceChildren();
+  links.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "panel-item";
+    box.dataset.index = String(index);
+
+    const top = document.createElement("div");
+    top.className = "panel-item-top";
+    const badge = document.createElement("span");
+    badge.className = "item-badge";
+    top.append(badge);
+
+    const tools = document.createElement("div");
+    tools.className = "item-tools";
+    const actions = [
+      ["↑", "Subir enlace", "up"],
+      ["↓", "Bajar enlace", "down"],
+      ["✕", "Eliminar enlace", "del"]
+    ];
+    for (const [text, label, action] of actions) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = text;
+      btn.setAttribute("aria-label", label + " " + item.title);
+      btn.dataset.action = action;
+      if (action === "del") btn.className = "del";
+      tools.append(btn);
+    }
+    top.append(tools);
+
+    const titleInput = makeInput("text", item.title, { "data-field": "title", maxlength: "80" });
+    const descInput = makeInput("text", item.desc, { "data-field": "desc", maxlength: "100" });
+    const urlInput = makeInput("url", item.url === "[PEGAR URL OFICIAL]" ? "" : item.url, {
+      "data-field": "url", placeholder: "https://...", inputmode: "url"
+    });
+    const iconSelect = document.createElement("select");
+    iconSelect.setAttribute("data-field", "icon");
+    for (const name of Object.keys(ICONS)) {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      if (name === item.icon) opt.selected = true;
+      iconSelect.append(opt);
+    }
+    const check = makeInput("checkbox", "", { "data-field": "primary" });
+    check.checked = item.primary;
+    const checkLabel = document.createElement("label");
+    checkLabel.className = "field-check";
+    checkLabel.append(check, document.createTextNode("Botón principal verde"));
+
+    const row1 = document.createElement("div");
+    row1.className = "field-row";
+    row1.append(field("Nombre del enlace", titleInput), field("Descripción", descInput));
+
+    const fields = document.createElement("div");
+    fields.className = "panel-fields";
+    fields.append(row1, field("URL oficial (vacío = oculto)", urlInput), field("Ícono", iconSelect), checkLabel);
+
+    box.append(top, fields);
+    panelList.append(box);
+    updateBadge(index);
+  });
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+    stateMessage("Guardado en este navegador · descarga links-config.js para publicarlo");
+  } catch {
+    stateMessage("No se pudo guardar localmente · descarga links-config.js");
+  }
+  renderPublic();
+}
+
+panelList.addEventListener("input", (event) => {
+  const input = event.target;
+  const fieldName = input.dataset.field;
+  if (!fieldName) return;
+  const box = input.closest(".panel-item");
+  const index = Number(box.dataset.index);
+  if (fieldName === "primary") {
+    links.forEach((entry) => { entry.primary = false; });
+    links[index].primary = input.checked;
+    renderPanel();
+  } else {
+    links[index][fieldName] = input.value.trim();
+  }
+  persist();
+  updateBadge(index);
+});
+
+panelList.addEventListener("change", (event) => {
+  if (event.target.dataset.field === "icon") {
+    const box = event.target.closest(".panel-item");
+    links[Number(box.dataset.index)].icon = event.target.value;
+    persist();
+  }
+});
+
+panelList.addEventListener("click", (event) => {
+  const btn = event.target.closest("button[data-action]");
+  if (!btn) return;
+  const index = Number(btn.closest(".panel-item").dataset.index);
+  const action = btn.dataset.action;
+  if (action === "up" && index > 0) {
+    [links[index - 1], links[index]] = [links[index], links[index - 1]];
+    renderPanel(); persist();
+  } else if (action === "down" && index < links.length - 1) {
+    [links[index + 1], links[index]] = [links[index], links[index + 1]];
+    renderPanel(); persist();
+  } else if (action === "del") {
+    links.splice(index, 1);
+    renderPanel(); persist();
+  }
+});
+
+document.getElementById("add-link").addEventListener("click", () => {
+  links.push({
+    id: "red-" + Date.now().toString(36),
+    title: "Nueva red",
+    desc: "DavidVerse",
+    url: "",
+    icon: "web",
+    primary: false
+  });
+  renderPanel();
+  persist();
+  panelList.lastElementChild?.querySelector('[data-field="title"]')?.focus();
+});
+
+document.getElementById("download-config").addEventListener("click", () => {
+  const header = "/* Configuración publicada de enlaces de DavidVerse */\n" +
+    "window.DAVIDVERSE_LINKS = ";
+  const blob = new Blob([header + JSON.stringify(links, null, 2) + ";\n"], { type: "text/javascript;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "links-config.js";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  stateMessage("Descargado links-config.js · súbelo a la carpeta links/ de GitHub");
+});
+
+document.getElementById("reset-links").addEventListener("click", () => {
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  links = publishedLinks();
+  renderPanel();
+  renderPublic();
+  stateMessage("Restablecido a la configuración publicada");
+});
+
+panelToggle.addEventListener("click", () => showPanel(panel.hidden));
+document.getElementById("panel-close").addEventListener("click", () => showPanel(false));
+
+/* ---------- Compartir / copiar ---------- */
 async function copyUrl() {
-  const url = location.href;
+  const url = location.href.split("?")[0];
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(url);
@@ -136,7 +329,7 @@ async function copyUrl() {
 }
 
 let statusTimer;
-function status(message, manualUrl) {
+function showStatus(message, manualUrl) {
   const el = document.getElementById("share-status");
   el.replaceChildren();
   if (manualUrl) {
@@ -151,7 +344,7 @@ function status(message, manualUrl) {
     el.append(label, field);
     field.focus();
     field.select();
-    return; // se mantiene visible para copiar a mano
+    return;
   }
   el.textContent = message;
   clearTimeout(statusTimer);
@@ -159,25 +352,28 @@ function status(message, manualUrl) {
 }
 
 document.getElementById("share-button").addEventListener("click", async () => {
+  const url = location.href.split("?")[0];
   const data = {
     title: "DavidVerse | Enlaces",
     text: "GAMING · TECH · VIAJES · VLOGS",
-    url: location.href
+    url
   };
   if (navigator.share) {
     try {
       await navigator.share(data);
-      status("¡Compartido!");
+      showStatus("¡Compartido!");
       return;
     } catch (error) {
       if (error && error.name === "AbortError") return;
     }
   }
   if (await copyUrl()) {
-    status("¡Enlace copiado!");
+    showStatus("¡Enlace copiado!");
   } else {
-    status("", location.href);
+    showStatus("", url);
   }
 });
 
-render();
+renderPublic();
+renderPanel();
+if (new URLSearchParams(location.search).has("panel")) showPanel(true);
