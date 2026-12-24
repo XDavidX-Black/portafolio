@@ -206,12 +206,16 @@ for (const link of document.querySelectorAll("[data-page]")) {
     navigate(link.dataset.page);
   });
 }
-window.addEventListener("hashchange", () => {
+function syncFromLocation() {
+  const hash = location.hash.slice(1);
+  if (hash && hash !== "formacion" && !Object.hasOwn(tracks, hash)) return;
   const next = routeFromHash();
-  if (next === page) return;
+  if (next === page && !transition.length) return;
   stopCurtain();
   show(next);
-});
+}
+window.addEventListener("hashchange", syncFromLocation);
+window.addEventListener("popstate", syncFromLocation);
 
 for (const tab of tabs) {
   tab.addEventListener("click", () => {
