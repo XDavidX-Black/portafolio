@@ -1,95 +1,129 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DavidVerse: directos, videos y redes. GAMING · TECH · VIAJES · VLOGS.">
-  <meta name="theme-color" content="#08090c">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="DavidVerse">
-  <meta property="og:title" content="DavidVerse | Enlaces">
-  <meta property="og:description" content="GAMING · TECH · VIAJES · VLOGS — encuentra mis directos, videos y redes en un solo lugar.">
-  <meta property="og:image" content="https://xdavidx-black.github.io/portafolio/links/og-davidverse.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DavidVerse — Pixel Arcade">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DavidVerse | Enlaces">
-  <meta name="twitter:description" content="GAMING · TECH · VIAJES · VLOGS — directos, videos y redes.">
-  <meta name="twitter:image" content="https://xdavidx-black.github.io/portafolio/links/og-davidverse.png">
-  <title>DavidVerse | Enlaces</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090c'/%3E%3Cpath d='M4 4h8v4h40V4h8v8h-4v40h4v8h-8v-4H12v4H4v-8h4V12H4z' fill='%23ff2b4a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='21' font-weight='bold' fill='%234de8ff' text-anchor='middle'%3EDV%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./links-config.js" defer></script>
-  <script src="./app.js" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta name="description" content="DavidVerse: un universo, cuatro mundos. Gaming, tecnología, aventuras y momentos de la vida real."/>
+<meta name="theme-color" content="#090b12"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="DavidVerse"/>
+<meta property="og:title" content="DavidVerse | Pixel Arcade"/>
+<meta property="og:description" content="GAMING · TECH · VIAJES · VLOGS — directos, videos y redes en un solo portal."/>
+<meta property="og:image" content="https://xdavidx-black.github.io/portafolio/links/og-davidverse.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DavidVerse Pixel Arcade"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="DavidVerse | Pixel Arcade"/>
+<meta name="twitter:description" content="GAMING · TECH · VIAJES · VLOGS — directos, videos y redes."/>
+<meta name="twitter:image" content="https://xdavidx-black.github.io/portafolio/links/og-davidverse.png"/>
+<title>DavidVerse | Pixel Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090b12'/%3E%3Cpath d='M4 4h8v4h40V4h8v8h-4v40h4v8h-8v-4H12v4H4v-8h4V12H4z' fill='%23ff4767'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='21' font-weight='bold' fill='%2375eaff' text-anchor='middle'%3EDV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css"/>
+<script src="./links-config.js" defer></script>
+<script src="./app.js" defer></script>
+<script src="./v20-effects.js" defer></script>
 </head>
 <body>
-  <div class="arcade-bg" aria-hidden="true"></div>
+<canvas aria-hidden="true" id="pixelworld"></canvas>
+<div aria-hidden="true" id="boot"><b>DAVIDVERSE</b><small>LOADING PIXEL ARCADE...</small></div>
+<div aria-hidden="true" id="slash"></div>
 
-  <main class="page">
-    <header class="hero frame">
-      <svg class="circuit circuit-top" viewBox="0 0 360 90" fill="none" aria-hidden="true">
-        <path d="M0 20h62l14 14h46M360 20h-62l-14 14h-46" stroke="#ff2b4a" stroke-opacity=".45" stroke-width="1.5"/>
-        <path d="M0 62h34l12-12h32M360 62h-34l-12-12h-32" stroke="#4de8ff" stroke-opacity=".5" stroke-width="1.5"/>
-        <rect x="126" y="31" width="5" height="5" fill="#4de8ff"/>
-        <rect x="229" y="31" width="5" height="5" fill="#ff2b4a"/>
-        <circle cx="80" cy="50" r="3" fill="#ff2b4a"/>
-        <circle cx="280" cy="50" r="3" fill="#4de8ff"/>
-      </svg>
+<header>
+  <div class="brand">David<b>Verse</b></div>
+  <div class="tools">
+    <button aria-pressed="false" id="sound">♪ Sonido: OFF</button>
+    <button id="share">Compartir ↗</button>
+    <select aria-label="Estilo del portal" id="theme">
+      <option value="auto">Temporada automática</option>
+      <option value="classic">Clásico</option>
+      <option value="navidad">Navidad</option>
+      <option value="halloween">Halloween</option>
+      <option value="nuevo">Año Nuevo</option>
+      <option value="mexico">Independencia de México</option>
+      <option value="muertos">Día de Muertos</option>
+      <option value="amor">San Valentín</option>
+      <option value="gamer">Día del Gamer</option>
+    </select>
+  </div>
+</header>
 
-      <div class="logo-wrap">
-        <span class="logo-glow" aria-hidden="true"></span>
-        <img class="logo" src="./assets/davidverse-logo.png" width="1254" height="1254" alt="Mascota pixelada de DavidVerse: samurái con emblema en el pecho y letras D y V holográficas">
+<main>
+  <section class="hero">
+    <div>
+      <h1>David<span>Verse</span></h1>
+      <p>Un universo, cuatro mundos. Gaming, tecnología, aventuras y momentos de la vida real.</p>
+      <div class="tags"><span>GAMING</span><span>TECH</span><span>VIAJES</span><span>VLOGS</span></div>
+      <a class="cta" href="#redes">Explorar el universo ↓</a>
+      <div class="season" id="season">EDICIÓN ORIGINAL / DV</div>
+    </div>
+    <div class="art"><img alt="Samurái Pixel Arcade de DavidVerse" src="./assets/davidverse-v20.png"/></div>
+  </section>
+
+  <div class="section"><small>REDES SOCIALES</small></div>
+  <nav aria-label="Redes sociales" class="grid" id="redes"></nav>
+
+  <div class="section"><small>CUATRO MUNDOS</small></div>
+  <div class="worlds">
+    <div class="world"><b>GAMING</b><strong>Modo jugador</strong><br/><span>Directos y videojuegos.</span></div>
+    <div class="world"><b>TECH</b><strong>Modo futuro</strong><br/><span>Tecnología, IA y ciberseguridad.</span></div>
+    <div class="world"><b>VIAJES</b><strong>Modo explorador</strong><br/><span>Nuevos destinos y aventuras.</span></div>
+    <div class="world"><b>VLOGS</b><strong>Modo real</strong><br/><span>Momentos de la vida cotidiana.</span></div>
+  </div>
+
+  <section class="sharepanel">
+    <div><strong>Comparte el universo DavidVerse</strong><p>Un solo portal para todas las redes.</p><p id="sharestatus" role="status"></p></div>
+    <button id="share2">Compartir portal ↗</button>
+  </section>
+
+  <!-- Panel propio de edición (sección privada, misma página) -->
+  <section class="control-center" id="control-center" hidden aria-labelledby="cc-title">
+    <div class="cc-head">
+      <div>
+        <p class="cc-eyebrow">WORKSPACE / DAVIDVERSE</p>
+        <h2 class="cc-title" id="cc-title">Control de tu universo<span>.</span></h2>
+        <p class="cc-sub">Administra tus conexiones desde el mismo portal. Los cambios se guardan en este navegador y se publican descargando <code>links-config.js</code>.</p>
       </div>
+      <button type="button" class="cc-close" id="cc-close" aria-label="Cerrar panel">✕</button>
+    </div>
 
-      <p class="kicker">PIXEL ARCADE</p>
-      <h1>DavidVerse</h1>
-      <p class="tagline">GAMING · TECH · VIAJES · VLOGS</p>
-      <svg class="circuit circuit-bottom" viewBox="0 0 360 34" fill="none" aria-hidden="true">
-        <path d="M40 10h80l10 10h100l10-10h80" stroke="#4de8ff" stroke-opacity=".35" stroke-width="1.5"/>
-        <rect x="176" y="16" width="8" height="8" fill="#ff2b4a"/>
-      </svg>
-    </header>
+    <div class="cc-metrics" aria-label="Resumen">
+      <div class="cc-metric"><small>PLATAFORMAS</small><strong id="m-total">0</strong></div>
+      <div class="cc-metric"><small>VISIBLES</small><strong id="m-visible">0</strong></div>
+      <div class="cc-metric"><small>OCULTAS</small><strong id="m-hidden">0</strong></div>
+    </div>
 
-    <nav class="links" id="links" aria-label="Enlaces de DavidVerse"></nav>
+    <div class="cc-bar">
+      <button type="button" class="cc-btn" id="cc-add">+ Agregar red</button>
+      <button type="button" class="cc-btn primary" id="cc-save">Guardar cambios</button>
+      <button type="button" class="cc-btn" id="cc-download">Descargar links-config.js</button>
+      <button type="button" class="cc-btn" id="cc-backup">Exportar respaldo</button>
+      <button type="button" class="cc-btn" id="cc-import">Importar respaldo</button>
+      <button type="button" class="cc-btn danger" id="cc-reset">Restaurar original</button>
+      <input type="file" id="cc-file" accept="application/json" hidden>
+    </div>
+    <p class="cc-status" id="cc-status" role="status" aria-live="polite"></p>
 
-    <button type="button" class="share" id="share-button">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0-11L8 7m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-      <span>Compartir DavidVerse</span>
-    </button>
-    <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+    <div class="cc-filters">
+      <input type="search" id="cc-search" placeholder="Buscar red..." aria-label="Buscar red">
+      <select id="cc-filter" aria-label="Visibilidad">
+        <option value="all">Todas</option>
+        <option value="visible">Visibles</option>
+        <option value="hidden">Ocultas</option>
+      </select>
+    </div>
 
-    <!-- ==========================================================
-         PANEL PROPIO DE DAVIDVERSE (edición privada de enlaces)
-         Oculto para los visitantes; abre con «Panel de enlaces»
-         o directamente en /links/?panel=1
-         ========================================================== -->
-    <section class="edit-panel frame" id="edit-panel" hidden aria-labelledby="panel-title">
-      <div class="panel-head">
-        <div>
-          <p class="panel-kicker">SECCIÓN PRIVADA · DAVIDVERSE</p>
-          <h2 id="panel-title">Panel de enlaces</h2>
-        </div>
-        <button type="button" class="panel-close" id="panel-close" aria-label="Cerrar panel de enlaces">✕</button>
-      </div>
-      <p class="panel-intro">Pega tus URLs, cambia el orden y descarga <code>links-config.js</code> para subirlo a la carpeta <code>links/</code> de GitHub. Las tarjetas sin URL válida se ocultan automáticamente.</p>
-      <p class="panel-state" id="panel-state" role="status" aria-live="polite"></p>
+    <div class="cc-cards" id="cc-cards"></div>
+    <p class="cc-note">Panel privado de esta página. Para publicarlo para todos: descarga <code>links-config.js</code> y súbelo a <code>links/</code> en GitHub.</p>
+  </section>
+</main>
 
-      <div class="panel-list" id="panel-list"></div>
+<footer>
+  <span>© 2026 DavidVerse · <a class="foot-link" href="../" aria-label="Volver al portafolio">Portafolio</a></span>
+  <span id="feedback" role="status"></span>
+  <span class="foot-right"><button type="button" class="foot-link-btn" id="cc-toggle" aria-expanded="false" aria-controls="control-center">Panel de enlaces</button> · END OF TRANSMISSION / DV</span>
+</footer>
 
-      <div class="panel-actions">
-        <button type="button" class="panel-btn" id="add-link">+ Agregar enlace</button>
-        <button type="button" class="panel-btn accent" id="download-config">Descargar links-config.js</button>
-        <button type="button" class="panel-btn quiet" id="reset-links">Restablecer</button>
-      </div>
-      <p class="panel-hint">Los cambios se guardan solo en este navegador hasta que descargas y subes <code>links-config.js</code>. Kick aparece primero en cuanto tiene su URL.</p>
-    </section>
-
-    <footer class="foot"><span>DAVIDVERSE</span><span class="dot">◆</span><span>PIXEL ARCADE</span></footer>
-    <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="false" aria-controls="edit-panel">Panel de enlaces</button>
-  </main>
+<canvas aria-hidden="true" id="seasonSprites"></canvas>
 </body>
 </html>
