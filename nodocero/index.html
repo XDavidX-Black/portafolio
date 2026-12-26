@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NODOCERO Podcast. Pláticas, gaming, tecnología y más. Encuentra todas nuestras redes oficiales en un solo lugar.">
+  <meta name="theme-color" content="#09090d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NODOCERO | Enlaces">
+  <meta property="og:description" content="Pláticas, gaming, tecnología y más. Todas las redes oficiales de NODOCERO.">
+  <title>NODOCERO | Enlaces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./links-config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<div class="scan"></div>
+<main class="wrap">
+  <div class="topline"><span>NODOCERO // TRANSMISIÓN</span><span class="live"><i class="dot"></i> SEÑAL ACTIVA</span></div>
+  <header class="hero">
+    <div class="mascot" aria-label="Logo oficial de NODOCERO con su personaje pixel">
+      <img src="./assets/logo.webp" alt="Logo NODOCERO Podcast con el personaje Operador en pixel art">
+    </div>
+    <h1>NODO<span>CERO</span></h1>
+    <p class="sub">P O D C A S T</p>
+    <p class="tagline">Pláticas · Gaming · Tech · Historias y más</p>
+    <div class="signal" aria-hidden="true">
+      <i style="height:8px"></i><i style="height:15px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:25px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:19px"></i><i style="height:12px"></i><i style="height:23px"></i><i style="height:14px"></i><i style="height:7px"></i>
+    </div>
+  </header>
+
+  <div class="section-label">ENCUENTRA NUESTRAS REDES</div>
+  <nav class="links" id="links" aria-label="Redes sociales oficiales"></nav>
+
+  <div class="note"><b>UNA SOLA SEÑAL. MUCHAS VOCES.</b><br>Conéctate, participa y forma parte de NODOCERO.</div>
+
+  <!-- Acceso privado al panel -->
+  <section class="pin-gate" id="pin-gate" hidden aria-labelledby="pin-title">
+    <div class="pin-box">
+      <p class="eyebrow">ACCESO PRIVADO</p>
+      <h2 class="panel-title" id="pin-title">Panel de enlaces<span>.</span></h2>
+      <p class="panel-sub">Ingresa tu NIP para editar los enlaces.</p>
+      <form id="pin-form" class="pin-form" autocomplete="off">
+        <label class="field" for="pin-input"><span>NIP</span>
+          <input id="pin-input" type="password" autocomplete="current-password" spellcheck="false" placeholder="Ingresa tu NIP" />
+        </label>
+        <p class="pin-error" id="pin-error" role="status" aria-live="polite"></p>
+        <div class="bar-actions">
+          <button type="submit" class="btn primary">Entrar</button>
+          <button type="button" class="btn" id="pin-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Panel propio de edición -->
+  <section class="control-center" id="control-center" hidden aria-labelledby="cc-title">
+    <div class="cc-head">
+      <div>
+        <p class="eyebrow">WORKSPACE / NODOCERO</p>
+        <h2 class="panel-title" id="cc-title">Control de enlaces<span>.</span></h2>
+        <p class="panel-sub">Administra tus redes desde esta misma página. Se guarda en este navegador y se publica descargando <code>links-config.js</code>.</p>
+      </div>
+      <button type="button" class="btn cc-close" id="cc-close" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <div class="cc-metrics" aria-label="Resumen">
+      <div class="cc-metric"><small>PLATAFORMAS</small><strong id="m-total">0</strong></div>
+      <div class="cc-metric"><small>VISIBLES</small><strong id="m-visible">0</strong></div>
+      <div class="cc-metric"><small>OCULTAS</small><strong id="m-hidden">0</strong></div>
+    </div>
+
+    <div class="bar-actions">
+      <button type="button" class="btn" id="cc-add">+ Agregar red</button>
+      <button type="button" class="btn primary" id="cc-save">Guardar cambios</button>
+      <button type="button" class="btn" id="cc-download">Descargar links-config.js</button>
+      <button type="button" class="btn" id="cc-backup">Exportar respaldo</button>
+      <button type="button" class="btn" id="cc-import">Importar respaldo</button>
+      <button type="button" class="btn danger" id="cc-reset">Restaurar original</button>
+      <input type="file" id="cc-file" accept="application/json" hidden>
+    </div>
+    <p class="cc-status" id="cc-status" role="status" aria-live="polite"></p>
+
+    <div class="cc-filters">
+      <input type="search" id="cc-search" placeholder="Buscar red..." aria-label="Buscar red">
+      <select id="cc-filter" aria-label="Visibilidad">
+        <option value="all">Todas</option>
+        <option value="visible">Visibles</option>
+        <option value="hidden">Ocultas</option>
+      </select>
+    </div>
+
+    <div class="cc-cards" id="cc-cards"></div>
+    <p class="cc-note">Panel privado de esta página. Para publicarlo para todos: descarga <code>links-config.js</code> y súbelo a <code>nodocero/</code> en GitHub.</p>
+  </section>
+
+  <footer class="footer">
+    <strong>NODOCERO</strong> · PODCAST<br>
+    <span class="foot-row">© 2026 · <a class="foot-link" href="../">Portafolio</a> · <button type="button" class="foot-link-btn" id="cc-toggle" aria-expanded="false" aria-controls="control-center" hidden>Panel de enlaces</button>END OF TRANSMISSION</span>
+  </footer>
+</main>
+</body>
+</html>
