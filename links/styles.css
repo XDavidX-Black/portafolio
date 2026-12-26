@@ -134,3 +134,15 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
   .grid{grid-template-columns:1fr}
   .featured{grid-column:auto}
 }
+
+/* Kick más compacto */
+.featured{min-height:148px;padding:18px 20px}
+.featured b{width:44px;height:44px}
+.featured b svg{width:24px;height:24px}
+.featured strong{font-size:36px;margin-top:10px}
+.featured span{font-size:13px}
+.featured .statusline{padding-top:10px}
+@media(max-width:700px){
+  .featured{min-height:140px;padding:16px}
+  .featured strong{font-size:30px}
+}
