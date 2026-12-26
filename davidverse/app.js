@@ -79,37 +79,35 @@ function renderPublic() {
   const nav = document.getElementById("redes");
   nav.replaceChildren();
   const visible = links.filter((l) => l.active && readyUrl(l.url));
-  visible.forEach((item, i) => {
+  visible.forEach((item) => {
     const a = document.createElement("a");
-    a.className = "tile" + (item.featured ? " featured" : "");
+    a.className = "link" + (item.featured ? " is-featured" : "");
     a.href = item.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.style.setProperty("--accent", item.color || "#75eaff");
 
-    const b = document.createElement("b");
-    b.style.color = "var(--accent)";
-    b.style.fontSize = "24px";
+    const icon = document.createElement("span");
+    icon.className = "icon";
+    icon.setAttribute("aria-hidden", "true");
     const svg = SOCIAL_ICONS[(item.id || item.name || "").toLowerCase().trim()];
-    if (svg) {
-      b.innerHTML = svg;
-    } else {
-      b.textContent = (item.icon || item.name || "?").slice(0, 2);
-      b.style.fontFamily = "monospace";
-    }
+    if (svg) icon.innerHTML = svg;
+    else icon.textContent = (item.icon || item.name || "?").slice(0, 2);
 
-    const arrow = document.createElement("i");
-    arrow.textContent = "↗";
+    const copy = document.createElement("span");
+    copy.className = "copy";
     const strong = document.createElement("strong");
     strong.textContent = item.name;
-    const span = document.createElement("span");
-    span.textContent = item.desc || "";
+    const small = document.createElement("small");
+    small.textContent = item.desc || "";
+    copy.append(strong, small);
 
-    const status = document.createElement("div");
-    status.className = "statusline";
-    status.textContent = (item.featured ? "Abrir " : "Visitar ") + item.name + " ↗";
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "\u2192";
 
-    a.append(b, arrow, strong, span, status);
+    a.append(icon, copy, arrow);
     nav.append(a);
   });
 

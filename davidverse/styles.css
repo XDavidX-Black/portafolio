@@ -167,3 +167,39 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
 @media(max-width:420px){
   .featured{grid-column:auto}
 }
+
+
+/* ===== Lista de enlaces estilo NODOCERO (adaptada a Pixel Arcade) ===== */
+.grid{display:grid;grid-template-columns:1fr;gap:11px;max-width:620px}
+.link,.link.is-featured{grid-column:auto;min-height:72px}
+.link{--accent:#75eaff;position:relative;display:flex;align-items:center;gap:15px;min-height:72px;
+  padding:12px 17px;border:1px solid #ffffff24;border-radius:10px;
+  background:linear-gradient(105deg,#171c27,#10131c 70%);color:#f5f5fa;text-decoration:none;overflow:hidden;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.link:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
+  box-shadow:0 0 15px var(--accent)}
+.link:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,#ffffff0b 48%,transparent 65%);
+  transform:translateX(-100%);transition:transform .5s}
+.link:hover,.link:focus-visible{transform:translateY(-3px);border-color:var(--accent);
+  box-shadow:0 8px 28px #0008,0 0 18px color-mix(in srgb,var(--accent) 22%,transparent)}
+.link:hover:after{transform:translateX(100%)}
+.link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.link .icon{width:43px;height:43px;flex:0 0 43px;border-radius:8px;display:grid;place-items:center;
+  background:#0b1019;color:var(--accent);border:1px solid #ffffff24;box-shadow:2px 2px 0 color-mix(in srgb,var(--accent) 30%, transparent)}
+.link .icon svg{width:23px;height:23px;fill:currentColor}
+.link .icon:not(:has(svg)){font:bold 16px monospace}
+.link .copy{min-width:0;flex:1}
+.link .copy strong{display:block;font-size:16px;letter-spacing:.03em}
+.link .copy small{display:block;color:#aeb6c5;font-size:12px;margin-top:3px}
+.link .arrow{font-size:22px;color:#777783;transition:transform .2s,color .2s}
+.link:hover .arrow{transform:translateX(4px);color:var(--accent)}
+.link.is-featured{border-color:color-mix(in srgb,var(--accent) 45%, #ffffff22);
+  background:linear-gradient(105deg,#162b1b,#10161c 70%)}
+.link.is-featured .copy strong{color:color-mix(in srgb,var(--accent) 65%, #ffffff)}
+@media(max-width:420px){
+  .grid{gap:9px;max-width:none}
+  .link{min-height:68px;padding:10px 13px;gap:12px}
+  .link .icon{width:38px;height:38px;flex-basis:38px}
+  .link .icon svg{width:20px;height:20px}
+}
