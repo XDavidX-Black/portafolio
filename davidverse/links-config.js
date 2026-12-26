@@ -1,5 +1,5 @@
 /* Configuración publicada de enlaces de DavidVerse.
-   Edita desde /links/?panel=1 y descarga este archivo para publicarlo. */
+   Edita desde /davidverse/?panel=1 y descarga este archivo para publicarlo. */
 window.DAVIDVERSE_LINKS = [
   {
     "id": "kick",

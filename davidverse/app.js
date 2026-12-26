@@ -1,6 +1,6 @@
 
 "use strict";
-/* DavidVerse /links/ - render V20 tiles + panel de control (V23) integrado. */
+/* DavidVerse /davidverse/ - render V20 tiles + panel de control (V23) integrado. */
 const STORAGE_KEY = "davidverse.links.v2";
 
 const DEFAULTS = [
@@ -360,10 +360,10 @@ function download(text, name, type) {
 
 document.getElementById("cc-download").addEventListener("click", () => {
   if (!validate()) return;
-  const header = "/* Configuración publicada de enlaces de DavidVerse.\\n   Edita desde /links/?panel=1 y descarga este archivo para publicarlo. */\\n";
+  const header = "/* Configuración publicada de enlaces de DavidVerse.\\n   Edita desde /davidverse/?panel=1 y descarga este archivo para publicarlo. */\\n";
   const body = "window.DAVIDVERSE_LINKS = " + JSON.stringify(links, null, 2) + ";\\n";
   download(header + body, "links-config.js", "text/javascript;charset=utf-8");
-  say("Descargado links-config.js. Súbelo a la carpeta links/ del repo para publicarlo.");
+  say("Descargado links-config.js. Súbelo a la carpeta davidverse/ del repo para publicarlo.");
 });
 
 document.getElementById("cc-backup").addEventListener("click", () => {
