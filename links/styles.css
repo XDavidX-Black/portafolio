@@ -72,3 +72,20 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
 .pin-form{margin-top:14px}
 .pin-error{min-height:20px;color:#ff8fa1;font-size:13px;margin:8px 0 0}
 #pin-input{letter-spacing:.08em}
+
+/* Reloj de temporada (V20.2 original) */
+#holidayClock{margin:20px 0 8px;padding:16px;border:1px solid var(--cyan);background:#090e19df;max-width:440px;box-shadow:4px 4px #0008}
+#holidayClock small{letter-spacing:.1em;display:block}
+.clockdigits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.clockdigits div{background:#ffffff09;text-align:center;padding:8px 2px}
+.clockdigits b{display:block;font:bold clamp(20px,4vw,32px) monospace;color:var(--cyan)}
+.clockdigits span{font:10px monospace;color:#c6cbd8}
+/* compact as in V20.2 */
+#holidayClock{margin:14px 0 0;padding:8px 12px;max-width:350px;background:#090e19a0;box-shadow:none}
+.clockdigits{margin-top:5px;gap:5px}
+.clockdigits div{padding:4px 2px}
+.clockdigits b{font-size:22px}
+.clockdigits span{font-size:9px}
+/* placement */
+#holidayClock{margin:12px auto 20px;width:min(100%,350px);box-sizing:border-box;text-align:center}
+@media(max-width:700px){#holidayClock{max-width:100%}}
