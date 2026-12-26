@@ -63,3 +63,12 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
   .control-center{padding:16px}
   .foot-right{justify-content:flex-start}
 }
+
+
+/* PIN gate */
+.pin-gate{margin-top:28px;border:1px solid #2d4056;background:linear-gradient(180deg,#101620,#0c111a);padding:24px;box-shadow:0 10px 28px #0005}
+.pin-gate[hidden]{display:none!important}
+.pin-box{max-width:520px}
+.pin-form{margin-top:14px}
+.pin-error{min-height:20px;color:#ff8fa1;font-size:13px;margin:8px 0 0}
+#pin-input{letter-spacing:.08em}

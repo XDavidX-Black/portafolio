@@ -125,7 +125,10 @@ function renderPublic() {
   }
 }
 
-/* ---------- Panel de control ---------- */
+/* ---------- Panel de control (protegido por NIP) ---------- */
+const PANEL_HASH = "5430ce55f0f5ef99cbf064d29c90928e7dc81dc7c361554f5c352b6f1a7036eb";
+const UNLOCK_KEY = "davidverse.panel.unlocked.v1";
+
 const panel = document.getElementById("control-center");
 const toggle = document.getElementById("cc-toggle");
 const closeBtn = document.getElementById("cc-close");
@@ -133,6 +136,11 @@ const cards = document.getElementById("cc-cards");
 const statusEl = document.getElementById("cc-status");
 const search = document.getElementById("cc-search");
 const filter = document.getElementById("cc-filter");
+const gate = document.getElementById("pin-gate");
+const pinForm = document.getElementById("pin-form");
+const pinInput = document.getElementById("pin-input");
+const pinError = document.getElementById("pin-error");
+const pinCancel = document.getElementById("pin-cancel");
 
 function say(msg) { statusEl.textContent = msg || ""; }
 
@@ -143,10 +151,85 @@ function updateMetrics() {
   document.getElementById("m-hidden").textContent = String(links.length - visible);
 }
 
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  if (globalThis.crypto && crypto.subtle && crypto.subtle.digest) {
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Fallback (non-secure context): small SHA-256
+  function rrot(n, x) { return (x >>> n) | (x << (32 - n)); }
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const l = data.length * 8;
+  const withOne = data.length + 1;
+  const k = (withOne % 64 <= 56 ? 56 - (withOne % 64) : 120 - (withOne % 64));
+  const total = withOne + k + 8;
+  const m = new Uint8Array(total);
+  m.set(data);
+  m[data.length] = 0x80;
+  const view = new DataView(m.buffer);
+  view.setUint32(total - 4, l >>> 0, false);
+  view.setUint32(total - 8, Math.floor(l / 4294967296), false);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w = new Uint32Array(64);
+  for (let i = 0; i < total; i += 64) {
+    for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+    for (let j = 16; j < 64; j++) {
+      const s0 = rrot(7,w[j-15]) ^ rrot(18,w[j-15]) ^ (w[j-15]>>>3);
+      const s1 = rrot(17,w[j-2]) ^ rrot(19,w[j-2]) ^ (w[j-2]>>>10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for (let j = 0; j < 64; j++) {
+      const S1 = rrot(6,e) ^ rrot(11,e) ^ rrot(25,e);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+      const S0 = rrot(2,a) ^ rrot(13,a) ^ rrot(22,a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map((n)=>n.toString(16).padStart(8,"0")).join("");
+}
+
+function isUnlocked() {
+  try { return sessionStorage.getItem(UNLOCK_KEY) === "1"; } catch { return false; }
+}
+function setUnlocked(v) {
+  try {
+    if (v) { sessionStorage.setItem(UNLOCK_KEY, "1"); localStorage.setItem(UNLOCK_KEY, "1"); }
+    else { sessionStorage.removeItem(UNLOCK_KEY); localStorage.removeItem(UNLOCK_KEY); }
+  } catch {}
+}
+function unlockedAny() {
+  if (isUnlocked()) return true;
+  try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch { return false; }
+}
+
+function showGate(show) {
+  gate.hidden = !show;
+  if (show) {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    pinError.textContent = "";
+    pinInput.value = "";
+    gate.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => pinInput.focus({ preventScroll: true }), 60);
+  }
+}
+
+function revealToggle() {
+  toggle.hidden = false;
+}
+
 function openPanel(open) {
+  if (open && !unlockedAny()) { showGate(true); return; }
+  gate.hidden = true;
   panel.hidden = !open;
   toggle.setAttribute("aria-expanded", String(open));
-  if (open) { panel.scrollIntoView({ behavior: "smooth", block: "start" }); closeBtn.focus({ preventScroll: true }); }
+  if (open) { revealToggle(); panel.scrollIntoView({ behavior: "smooth", block: "start" }); closeBtn.focus({ preventScroll: true }); }
 }
 
 function field(label, input) {
@@ -318,7 +401,36 @@ document.getElementById("cc-reset").addEventListener("click", () => {
 toggle.addEventListener("click", () => openPanel(panel.hidden));
 closeBtn.addEventListener("click", () => openPanel(false));
 
+pinForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const value = pinInput.value;
+  if (!value) { pinError.textContent = "Ingresa tu NIP."; return; }
+  const hash = await sha256Hex(value);
+  if (hash === PANEL_HASH) {
+    setUnlocked(true);
+    pinError.textContent = "";
+    showGate(false);
+    openPanel(true);
+  } else {
+    pinError.textContent = "NIP incorrecto.";
+    pinInput.focus();
+    pinInput.select();
+  }
+});
+
+pinCancel.addEventListener("click", () => {
+  showGate(false);
+  pinError.textContent = "";
+  pinInput.value = "";
+  if (location.search.includes("panel=1")) {
+    const url = new URL(location.href);
+    url.searchParams.delete("panel");
+    history.replaceState({}, "", url.pathname + url.hash);
+  }
+});
+
 /* ---------- init ---------- */
 renderPublic();
 renderPanel();
+if (unlockedAny()) revealToggle();
 if (new URLSearchParams(location.search).get("panel") === "1") openPanel(true);

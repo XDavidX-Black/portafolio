@@ -76,6 +76,25 @@
     <button id="share2">Compartir portal ↗</button>
   </section>
 
+  <!-- Acceso privado al panel -->
+  <section class="pin-gate" id="pin-gate" hidden aria-labelledby="pin-title">
+    <div class="pin-box">
+      <p class="cc-eyebrow">ACCESO PRIVADO</p>
+      <h2 class="cc-title" id="pin-title">Panel de enlaces<span>.</span></h2>
+      <p class="cc-sub">Ingresa tu NIP para editar los enlaces.</p>
+      <form id="pin-form" class="pin-form" autocomplete="off">
+        <label class="cc-field" for="pin-input"><span>NIP</span>
+          <input id="pin-input" type="password" inputmode="text" autocomplete="current-password" spellcheck="false" placeholder="Ingresa tu NIP" />
+        </label>
+        <p class="pin-error" id="pin-error" role="status" aria-live="polite"></p>
+        <div class="cc-bar">
+          <button type="submit" class="cc-btn primary">Entrar</button>
+          <button type="button" class="cc-btn" id="pin-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- Panel propio de edición (sección privada, misma página) -->
   <section class="control-center" id="control-center" hidden aria-labelledby="cc-title">
     <div class="cc-head">
@@ -121,7 +140,7 @@
 <footer>
   <span>© 2026 DavidVerse · <a class="foot-link" href="../" aria-label="Volver al portafolio">Portafolio</a></span>
   <span id="feedback" role="status"></span>
-  <span class="foot-right"><button type="button" class="foot-link-btn" id="cc-toggle" aria-expanded="false" aria-controls="control-center">Panel de enlaces</button> · END OF TRANSMISSION / DV</span>
+  <span class="foot-right"><button type="button" class="foot-link-btn" id="cc-toggle" aria-expanded="false" aria-controls="control-center" hidden>Panel de enlaces</button>END OF TRANSMISSION / DV</span>
 </footer>
 
 <canvas aria-hidden="true" id="seasonSprites"></canvas>
