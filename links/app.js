@@ -105,14 +105,11 @@ function renderPublic() {
     const span = document.createElement("span");
     span.textContent = item.desc || "";
 
-    a.append(b, arrow, strong, span);
+    const status = document.createElement("div");
+    status.className = "statusline";
+    status.textContent = (item.featured ? "Abrir " : "Visitar ") + item.name + " ↗";
 
-    if (item.featured) {
-      const status = document.createElement("div");
-      status.className = "statusline";
-      status.textContent = "Abrir " + item.name + " ↗";
-      a.append(status);
-    }
+    a.append(b, arrow, strong, span, status);
     nav.append(a);
   });
 
