@@ -174,7 +174,7 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
 .link,.link.is-featured{grid-column:auto;min-height:72px}
 .link{--accent:#75eaff;position:relative;display:flex;align-items:center;gap:15px;min-height:72px;
   padding:12px 17px;border:1px solid #ffffff24;border-radius:10px;
-  background:linear-gradient(105deg,#171c27,#10131c 70%);color:#f5f5fa;text-decoration:none;overflow:hidden;
+  background:linear-gradient(105deg,#171c27c9,#10131cb0 70%);color:#f5f5fa;text-decoration:none;overflow:hidden;
   transition:transform .2s,border-color .2s,box-shadow .2s}
 .link:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
   box-shadow:0 0 15px var(--accent)}
@@ -186,7 +186,7 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
 .link:hover:after{transform:translateX(100%)}
 .link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .link .icon{width:43px;height:43px;flex:0 0 43px;border-radius:8px;display:grid;place-items:center;
-  background:#0b1019;color:var(--accent);border:1px solid #ffffff24;box-shadow:2px 2px 0 color-mix(in srgb,var(--accent) 30%, transparent)}
+  background:#0b1019c9;color:var(--accent);border:1px solid #ffffff24;box-shadow:2px 2px 0 color-mix(in srgb,var(--accent) 30%, transparent)}
 .link .icon svg{width:23px;height:23px;fill:currentColor}
 .link .icon:not(:has(svg)){font:bold 16px monospace}
 .link .copy{min-width:0;flex:1}
@@ -195,7 +195,7 @@ body{isolation:isolate;background:#080b14}#pixelworld{position:fixed;inset:0;wid
 .link .arrow{font-size:22px;color:#777783;transition:transform .2s,color .2s}
 .link:hover .arrow{transform:translateX(4px);color:var(--accent)}
 .link.is-featured{border-color:color-mix(in srgb,var(--accent) 45%, #ffffff22);
-  background:linear-gradient(105deg,#162b1b,#10161c 70%)}
+  background:linear-gradient(105deg,#162b1bc9,#10161cb0 70%)}
 .link.is-featured .copy strong{color:color-mix(in srgb,var(--accent) 65%, #ffffff)}
 @media(max-width:420px){
   .grid{gap:9px;max-width:none}
