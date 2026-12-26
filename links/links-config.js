@@ -54,11 +54,11 @@ window.DAVIDVERSE_LINKS = [
   {
     "id": "discord",
     "name": "Discord",
-    "url": "",
+    "url": "https://discord.gg/G3j4cMZhs",
     "desc": "Servidor de la comunidad",
     "icon": "◈",
     "color": "#8b8cff",
-    "active": false,
+    "active": true,
     "featured": false
   },
   {
