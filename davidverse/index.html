@@ -23,6 +23,7 @@
 <script src="./links-config.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./v20-effects.js" defer></script>
+<script src="./pacman.js" defer></script>
 </head>
 <body>
 <canvas aria-hidden="true" id="pixelworld"></canvas>
@@ -61,7 +62,26 @@
   </section>
 
   <div class="section"><small>REDES SOCIALES</small></div>
-  <nav aria-label="Redes sociales" class="grid" id="redes"></nav>
+  <div class="redes-layout">
+    <nav aria-label="Redes sociales" class="grid" id="redes"></nav>
+    <aside class="pacman-panel" aria-label="Mini juego Pac-Man">
+      <div class="pacman-card">
+        <div class="pacman-top">
+          <span class="pacman-label">MINI JUEGO</span>
+          <strong class="pacman-title">PAC-MAN</strong>
+        </div>
+        <div class="pacman-stats">
+          <span>SCORE <b id="pm-score">0</b></span>
+          <span>VIDAS <b id="pm-lives">3</b></span>
+        </div>
+        <canvas id="pacman-game" width="285" height="315" tabindex="0" aria-label="Juego de Pac-Man. Usa las flechas o WASD para moverte."></canvas>
+        <p class="pacman-hint" id="pm-hint">Flechas / WASD para mover · Enter o botón para iniciar</p>
+        <div class="pacman-actions">
+          <button type="button" id="pm-start">Iniciar / Reiniciar</button>
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <div class="section"><small>CUATRO MUNDOS</small></div>
   <div class="worlds">

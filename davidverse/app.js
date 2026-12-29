@@ -75,6 +75,35 @@ function iconFor(item) {
   return null; // handled separately
 }
 
+/* ===== Reacciones al hacer clic (burst + sonido retro) ===== */
+function playRetro() {
+  const sfx = window.DV_SFX;
+  if (sfx && typeof sfx.play === "function") {
+    sfx.play([523, 784, 1047], 0.055, 0.07);
+  }
+}
+function pixelBurst(x, y, color) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.createElement("div");
+  root.className = "pixel-burst";
+  root.style.left = x + "px";
+  root.style.top = y + "px";
+  const colors = [color || "#75eaff", "#ffffff", color || "#75eaff", "#ffe34d"];
+  const count = 14;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("i");
+    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+    const dist = 18 + Math.random() * 34;
+    p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+    p.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+    p.style.setProperty("--c", colors[i % colors.length]);
+    p.style.animationDelay = (Math.random() * 0.05) + "s";
+    root.appendChild(p);
+  }
+  document.body.appendChild(root);
+  setTimeout(() => root.remove(), 800);
+}
+
 function renderPublic() {
   const nav = document.getElementById("redes");
   nav.replaceChildren();
@@ -108,6 +137,14 @@ function renderPublic() {
     arrow.textContent = "\u2192";
 
     a.append(icon, copy, arrow);
+    a.addEventListener("click", (e) => {
+      playRetro();
+      const rect = a.getBoundingClientRect();
+      const x = (e && typeof e.clientX === "number" && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
+      const y = (e && typeof e.clientY === "number" && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
+      pixelBurst(x, y, item.color || "#75eaff");
+    });
+
     nav.append(a);
   });
 
